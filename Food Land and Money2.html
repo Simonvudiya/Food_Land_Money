@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Concentration in the Food System</title>
+    <style>
+        :root {
+            --primary-color: #1a5f46;
+            --secondary-color: #2b7a5e;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --accent-blue: #e3f2fd;
+            --accent-blue-border: #90caf9;
+            --accent-green: #e8f5e9;
+            --accent-green-border: #a5d6a7;
+            --accent-yellow: #fffde7;
+            --accent-yellow-border: #fff59d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: var(--card-bg);
+            padding: 40px 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-radius: 8px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.2em;
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            font-size: 1.6em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            font-size: 1.2em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul {
+            margin-bottom: 20px;
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #e0e0e0;
+            margin: 40px 0;
+        }
+
+        /* Table Styling */
+        .table-container {
+            overflow-x: auto;
+            margin: 25px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95em;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #fff;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .table-caption {
+            font-style: italic;
+            color: #666;
+            margin-top: 8px;
+            font-size: 0.85em;
+            text-align: left;
+        }
+
+        /* Callout Boxes */
+        .callout {
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .callout-blue {
+            background-color: var(--accent-blue);
+            border-left: 6px solid #2196F3;
+        }
+
+        .callout-green {
+            background-color: var(--accent-green);
+            border-left: 6px solid #4CAF50;
+        }
+
+        .callout h4 {
+            margin-top: 0;
+            color: #0d47a1;
+            font-size: 1.1em;
+        }
+
+        /* Infographic Grid */
+        .infographic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .info-card {
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .info-card.blue {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue-border);
+        }
+
+        .info-card.green {
+            background-color: var(--accent-green);
+            border-color: var(--accent-green-border);
+        }
+
+        .info-card.yellow {
+            background-color: var(--accent-yellow);
+            border-color: var(--accent-yellow-border);
+        }
+
+        .info-card h5 {
+            margin-top: 0;
+            font-size: 1.1em;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-card ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .info-card p {
+            font-size: 0.9em;
+            color: #444;
+            margin-bottom: 0;
+        }
+
+        .highlight-text {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+    <script src="style.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>The Agrifood 100: Corporate Concentration in the Food System</h1>
+
+    <h2>The Meat and Poultry Sector</h2>
+    <p>During the COVID-19 pandemic, the four conglomerates that control U.S. beef, pork, and poultry markets — JBS Foods, Tyson Foods, Cargill, and Marfrig — saw their profits surge by more than 120%, with net income increasing nearly 500%, even as overall meat production declined.<sup>224</sup> Together, these Big Four companies paid out more than $4 billion in shareholder dividends in the first two years of the pandemic, while at least 59,000 meat workers got sick and hundreds died in reportedly unsafe conditions.<sup>225</sup></p>
+    <p>Beyond the concerning labor conditions and the unfathomable cruelty to animals are the climate impacts: The global livestock sector is estimated to be responsible for between 12% and 19% of total human-caused greenhouse gas (GHG) emissions, making it one of the world's highest-emitting sectors.<sup>227</sup></p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>RANKING</th>
+                    <th>COMPANY (HEADQUARTERS)</th>
+                    <th>TOTAL SALES IN 2023 (US $ MILLIONS)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>JBS (Brazil)</td>
+                    <td>73,000<sup>a</sup></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Tyson Foods, Inc. (USA)</td>
+                    <td>52,881<sup>a</sup></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Cargill, Inc. (USA)</td>
+                    <td>177,000<sup>b</sup> (total sales)</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Marfrig (Brazil)</td>
+                    <td>26,484<sup>a</sup></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="table-caption">Table 3: Top 4 Companies in the Meat Sector | Source: Annual reports</div>
+    </div>
+
+    <hr>
+
+    <h2>Pesticides and Synthetic Fertilizers</h2>
+    
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>RANKING</th>
+                    <th>COMPANY (HEADQUARTERS)</th>
+                    <th>TOTAL SALES IN 2023 (US $ MILLIONS)</th>
+                    <th>% GLOBAL MARKET SHARE</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Syngenta (China/Switzerland)</td>
+                    <td>20,066</td>
+                    <td>25%</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Bayer (Germany)</td>
+                    <td>11,860</td>
+                    <td>15%</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>BASF (Germany)</td>
+                    <td>8,793</td>
+                    <td>11%</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Corteva (USA)</td>
+                    <td>7,754</td>
+                    <td>10%</td>
+                </tr>
+                <tr style="font-weight: bold; background-color: #e8f5e9;">
+                    <td>Total Top 4</td>
+                    <td></td>
+                    <td>48,472</td>
+                    <td>61%</td>
+                </tr>
+                <tr>
+                    <td>Total world market</td>
+                    <td></td>
+                    <td>79,000</td>
+                    <td>100%</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="table-caption">Table 6: Top 4 Companies in the Pesticides Sector | Source: "Top 10 Agribusiness Giants: Corporate Concentration in Food & Farming 2025", ETC Group/ GRAIN.</div>
+    </div>
+
+    <div class="callout callout-green" style="text-align: center; font-weight: bold; font-size: 1.1em;">
+        Top 2 pesticide companies = 40% market share
+    </div>
+
+    <h3>Synthetic Fertilizers</h3>
+    <p>Industrial agriculture is highly dependent on synthetic fertilizers. They are differentiated by the type of nutrient they contain: nitrogen in the form of urea, phosphorus (as phosphate), and potassium (as potash). These nutrients (and the fossil fuels used for nitrogen fertilizer production) are globally traded commodities, making the sector particularly vulnerable to price fluctuations and trade disruptions.<sup>228</sup></p>
+    <p>The global fertilizer market is dominated by a small number of companies, and fertilizer production takes place in a small number of countries, with over 55% of global urea production occurring in four countries: China, India, Russia, and the U.S.<sup>229</sup></p>
+
+    <hr>
+
+    <h2>Agro-commodities and Transparency</h2>
+    <p>These colossal firms are among the most powerful and least transparent companies in the industrial food system.<sup>230</sup> The value of global agricultural commodity markets is difficult to estimate, because much of the information is proprietary (meaning that it is closed as being commercially confidential) and supply chains are opaque — especially since three of the world's top-ranking agro-commodity traders are privately held and one is state-owned.</p>
+    <p>The size and nature of private food reserves tend to be proprietary secrets. Companies speculating in commodity markets have an interest in ensuring no one knows how big their stocks might be.<sup>221</sup> When private companies store grain, they do so to make a profit rather than to provide food to nourish human lives. Because they are motivated by profit, corporations have an interest in keeping food prices high. The big grain traders are able to influence food prices by limiting the amount of food they release onto the market. It is widely known that private stocks of grain lead to volatile food prices, while public control of grain markets can reduce such volatility.<sup>232</sup></p>
+    <p>The corporate giants that control agro-commodity markets are larger than most national economies. Thus, their scale and power prevent even governments from knowing how much food is controlled by the corporate agro-commodity giants. During times of crop failure and economic collapse, this is a recipe for famine.</p>
+    <p>But for the big agro-commodity traders, hard times offer a recipe for vastly increasing profits. The graph below shows the huge increase in profit margins raked in by the ABCD's in the years of the COVID pandemic.</p>
+
+    <h2>How Corporate Concentration Shapes Power in Food Systems</h2>
+    <p>Corporate concentration creates specific types of power that impact every aspect of the food system. This infographic outlines how a handful of corporations exert influence.</p>
+
+    <div class="infographic-grid">
+        <!-- Material Conditions -->
+        <div class="info-card blue">
+            <h5>Power to Shape Material Conditions</h5>
+            <ul>
+                <li>Shape working & production conditions</li>
+                <li>Shape technology & innovation trajectories</li>
+                <li>Shape product formulation & food environments</li>
+            </ul>
+            <p><strong>Impact:</strong> Can constrain agency and choice for consumers, workers, and food producers by undermining decent work, reducing product choices and shaping food production and consumption environments.</p>
+        </div>
+
+        <!-- Markets -->
+        <div class="info-card green">
+            <h5>Power to Shape Markets</h5>
+            <ul>
+                <li>Capacity to charge higher prices</li>
+                <li>Capacity to lower worker wages & prices paid to suppliers</li>
+                <li>Capacity to erect barriers to entry</li>
+            </ul>
+            <p><strong>Impact:</strong> Can deepen inequalities that undermine freedom and agency to access food—especially for marginalized groups—by raising prices and reducing wages while constraining the freedom and agency of those seeking to establish new enterprises in the food system by creating barriers to entry.</p>
+        </div>
+
+        <!-- Policy & Governance -->
+        <div class="info-card yellow">
+            <h5>Power to Shape Policy & Governance</h5>
+            <ul>
+                <li>Indirect influence via discourse and scientific sponsorship</li>
+                <li>Direct influence via lobbying</li>
+            </ul>
+            <p><strong>Impact:</strong> Can constrain citizens' agency and voice in food systems policy and governance by undermining representation and democratic participation.</p>
+        </div>
+    </div>
+    <div class="table-caption">Source: Jennifer Clapp, Rachel Wiczen, Amon Laha, Costanza Conti, Line Gordon, Christina Hicks, Nitya Rao. Corporate concentration and power matter for agency in food systems. Food Policy, Volume 134, 2025.</div>
+
+    <hr>
+
+    <h2>Top 8 Agro-commodity Traders</h2>
+    <p>Table 2 below shows the top eight agro-commodity traders. As some of the world's largest vertically integrated corporations, all of these companies also appear in the Agrifood 100. Note: Given the diversification of these companies' operations, market share percentages are not available.</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>RANKING</th>
+                    <th>COMPANY (HEADQUARTERS)</th>
+                    <th>TOTAL SALES IN 2023 (US $ MILLIONS)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Cargill (USA)</td><td>177,000</td></tr>
+                <tr><td>2</td><td>COFCO (China)</td><td>147,923</td></tr>
+                <tr><td>3</td><td>Bunge Global (USA) + Viterra Group (Netherlands)</td><td>114,210</td></tr>
+                <tr><td>4</td><td>Archer Daniels Midland (USA)</td><td>93,940</td></tr>
+                <tr><td>5</td><td>Wilmar International (Singapore)</td><td>67,155</td></tr>
+                <tr><td>6</td><td>Louis Dreyfus Company (Netherlands)</td><td>50,600</td></tr>
+                <tr><td>7</td><td>Olam Group Limited (Singapore)</td><td>46,903</td></tr>
+                <tr><td>8</td><td>Itochu (Japan)</td><td>32,118</td></tr>
+                <tr style="font-weight: bold; background-color: #e8f5e9;">
+                    <td colspan="2">Total Revenue Top 8</td>
+                    <td>729,849</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="table-caption">Table 2: Top 8 Companies in the Agro-commodities Sector | Source: "Grain Traders: Greed and Oligopoly Power", ETC Group, 2025</div>
+    </div>
+    
+    <div class="callout callout-green" style="text-align: center; font-weight: bold; font-size: 1.1em;">
+        8 firms dominate the global agro-commodities sector
+    </div>
+
+    <hr>
+
+    <h2>Sector Concentration Matters</h2>
+    <p>Company revenue offers a powerful lens for understanding corporate scale and power in the food system, but it doesn't tell the whole story. The Agrifood 100 provides a bird's eye view of corporate activity in sectors operating across the food system. But a deeper picture of power across the food system requires a look at the concentration of companies within the key sectors that put the "industrial" in industrial food system. Because there are companies that are incredibly harmful in terms of direct impacts to community and planetary health, but that happen to fall outside the 100 largest players in the industrial food system in terms of revenue, we have also provided additional data on concentration by sector.</p>
+
+    <div class="callout callout-blue">
+        <h4>Agrifood 100+</h4>
+        <p>We complement the Agrifood 100 with additional analysis of sector-level concentration and influential companies whose power extends beyond their total revenue. Together, these perspectives provide a fuller picture of corporate influence, not only which companies are the largest, but which companies have concentrated power to shape the rules, technologies, and conditions of the global food system. Thus, we describe our overall list as the <strong>Agrifood 100+</strong> to encompass these additional powerful players.</p>
+        <p>Eleven additional companies come into view with this analysis of concentration. In the pesticide/seed sector: Corteva Agriscience and BASF. In the fertilizer sector: The Mosaic Company and CF Industries Holdings, Inc. In the farm machinery sector: CNH Industrial, Kubota, and AGCO. Finally, in the animal pharma sector: Zoetis, Merck & Co., Boehringer Ingelheim, and Elanco.</p>
+    </div>
+
+    <p>Global companies have controlled power in the food system for centuries, starting with the British and Dutch East India companies in the 1600s. But in recent decades, the trend of corporate concentration has accelerated rapidly. Today, farmers and other smaller food system actors are increasingly hemmed in by the actions of dominant industrial superpowers like the Agrifood 100, limiting their choices of how to grow, process, and market their products and restricting their ability to pursue sustainable, just, or economically viable alternatives.</p>
+
+    <hr>
+
+    <h2>Geography and History Matter</h2>
+    <h3>Geography Matters</h3>
+    <p>Although they operate globally, the Agrifood 100 are overwhelmingly headquartered in the Global North. One-third (34) are based in the United States, followed by eight each in France, the United Kingdom, and Japan, and seven each in Germany and China. The dominance of U.S.-based firms is unsurprising given the country's role in exporting the industrial agrifood model, but it remains striking. The geographic concentration in G7 countries reflects a sustained and historically rooted imbalance in global power over food systems that were often built on colonial and extractive systems. This imbalance is even more significant considering that roughly 75% of global agricultural production occurs in the Global South.<sup>198</sup></p>
+    <p>While G7 nations dominate the list, the Agrifood 100 also includes firms headquartered in Brazil, Thailand, Mexico, India, Hong Kong, South Korea, and Singapore. The geographic spread is likely to increase over time. The seven Chinese companies on the Agrifood 100 list reflect the country's growing global agrifood footprint. The rise of corporate giants from across the Global South signals an emerging shift toward increasing globalization and the dominance of large companies across the food system. While these firms frequently receive subsidies from national governments where they are headquartered, their allegiance is primarily to their transnational shareholders.<sup>199</sup></p>
+
+    <h3>History Matters</h3>
+    <p>Historical context adds another layer to understanding the Agrifood 100. Many of the top companies were founded in the 19th or early 20th century, demonstrating the legacy of extractive colonial trade. Most of the top 10 companies (by agrifood revenue) were founded in or before 1945, with four dating back to the 1800s.<sup>200</sup> Thirty of the companies in the Agrifood 100 originated in the 19th century; a few trace roots as far back as the 1600s or 1700s. Official founding dates often obscure deeper histories of acquisition and concentration. For instance, Syngenta, incorporated in 2019 as a ChemChina subsidiary, evolved from Swiss firms operating since the 1750s.<sup>201</sup> Mondelez, incorporated in 2000, traces its roots to Kraft Foods, which was founded in 1903.<sup>202</sup></p>
+    <p>These legacies matter. <strong>The predecessors of many leading companies gained power not through free-market superiority but through structural advantage, often including legacies of colonial extraction, labor violations, and land theft.</strong> In her recent book, <em>Titans of the Industrial Food System</em>, political economist Jennifer Clapp explains that the scale of these companies is not the result of their "better" market behavior but their historic privileged access to capital that allowed them to buy out competition and gain market power through strategic mergers and acquisitions.<sup>203</sup> This type of consolidated market power threatens market innovation and competition.</p>
+
+    <hr>
+
+    <h2>What the List Reveals – and Doesn't Reveal</h2>
+    
+    <p>Category after grocery retailers, these include the "ABCDs of Agribusiness": Archer Daniels Midland, Bunge, Cargill, COFCO, and Louis Dreyfus. By monopolizing a key "pinch point" in the food chain, these traders have immense sway over global commodity markets, and some have financial investment arms.<sup>193</sup></p>
+    
+    <p>Unique to many analyses of food system stakeholders, our broad definition for the Agrifood 100 includes five tobacco companies and three paper/forest product firms, since non-food production of agricultural goods is also agribusiness. (Notably, the largest drivers of deforestation across the tropics are largely food commodities — cattle, soy, palm oil, coffee, and cocoa — but also timber, paper, and rubber.) Ten companies on the list span multiple core sectors in the agrifood chain showing the spread of cross-chain business strategies. That grocery retailers top the list by revenue is unsurprising given their position at the end of the value chain. Tobacco and beverage firms also show high profits due to value-added processing.</p>
+
+    <p>Importantly, with the exception of seed production (largely tied to chemical inputs), a minority of the Agrifood 100 firms generate primary revenue from crop cultivation, and some of them — most notably the agro-commodity traders — generate much of their revenue from financial speculation. This is particularly noteworthy given the failure of the current system to adequately support farmer livelihoods or community food security, and it underscores a core contradiction in the system: large firms profit from agricultural inputs and processing, trading, and selling food, and from trading in commodity futures and other financial products; at the same time, farmers — the foundation of food production — are heavily exploited by processing and trading companies, while workers throughout the system often face hunger and economic precarity.</p>
+
+    <p>Notably, what the list does not give is a portrait of the Agribusiness Financial Complex — i.e., the global web of financial interests that drive the system. In this sense, the Agrifood 100 is the corporate face of the industrial food system we can see. In order to shift power away from these behemoths, it is also critical to take on the financial powers lurking in the background.</p>
+
+    <h3>Revenue vs. Profit</h3>
+    <p>Profit is most certainly an indicator of systemic power — many private actors do not report their profit or bury their true profit in accounting tricks.<sup>182</sup> Most simply, unlike profit, revenue can be disaggregated by product type, so this approach enabled us to identify the food- and agriculture-related aspects of these companies' activities.</p>
+
+    <p>Analyzing revenue streams within this market — and the sectors and countries the companies operate in — shines a light on how money flows within the global industrial food supply chain. The Agrifood 100 exert outsized influence through sheer scale. Their huge revenue streams surpass the national budgets of many countries. Their massive accumulation of capital gives these companies significant control over food supply chains and the ability to shape policy environments to their advantage. Many of them are monopolistic actors within their sectors (see Tables 2-7). And many wield market power accumulated over a century or more — often historically attributable to extractive practices rooted in colonialism, land theft, slavery, and racial capitalism.</p>
+
+    <p>Along with the financial actors behind them — the asset managers, private equity firms, commercial banks, and commodity brokers — the Agrifood 100 don't just control the global industrial food system — <strong>they are the system.</strong></p>
+
+    <p>The fact that this list is not ranked by any factor other than revenue means that the companies at the top of the list or the bottom of the list are neither "worst" nor "best" — neither leaders nor laggards. Rather, the ranking simply shows size by revenue from the largest on down. The list itself also provides no specific insights into company profits or sector concentration, though these are also important aspects of financial power. Notably, profit margins tend to be reported as much lower in the grocery retail and distribution sectors (around 1.5% on average)<sup>183</sup> and far higher for agro-commodity traders, processors, and input processors. Regardless of profit margin, companies in different sectors have used their market power in ways that can harm consumers, producers, and communities. For example, retailers have faced scrutiny for practices that contribute to rising food costs and price pressures during periods of food insecurity,<sup>184</sup> while the largest agro-commodity traders grew their net profits upward of 200% on average in the years following the COVID pandemic.<sup>185</sup></p>
+
+    <hr>
+
+    <h2>Analysis of the Agrifood 100</h2>
+    <p>While revenue doesn't capture every form of power, the Agrifood 100 offers a critical starting point for understanding who benefits from the industrial food system. What the list shows is that financial power extracted from land and labor is funneled upward through global value chains to line the pockets of those furthest removed from agricultural labor and Earth's life-giving abundance.</p>
+    
+    <p>One goal in building the Agrifood 100 list was to create a system-wide view of the largest corporate actors in the industrial food system — or, put differently, the largest agrifood companies within the broader Agribusiness Financial Complex — and where in the supply chain they operate.</p>
+    
+    <p>The analysis reveals a diverse spread of corporate power. The companies span 65 publicly traded firms, 23 privately held, seven cooperatives, and five state-owned enterprises. The dataset highlights the dominance of grocery retailers and commodity traders, the expanding influence of conglomerates from the Global South, and the growing revenue streams among food distributors, some of which would not have appeared on such a list just a few years ago.</p>
+    
+    <p>More than one-third (37) of the Agrifood 100 companies operate in grocery retail, including supermarkets, convenience stores, and wholesale outlets. The high revenue of major grocery store conglomerates is particularly notable in an era of rising food prices and food insecurity, when a growing chorus of voices in civil society are calling for governments to back public grocery models that do away with corporate control over this key pinch point in the food chain.<sup>190</sup></p>
+    
+    <p>Beyond retail, the list includes 12 food manufacturers (companies that process ingredients into packaged foods), nine beverage producers (five of which are alcohol companies), and nine animal product firms (six in meat, four in dairy — with some overlap). Three companies operate catering or food service, providing prepared foods to hotels, sports arenas, hospitals, and other institutions. These include Sodexo and Compass Group, two of the three largest public school food operators (K-12) in the U.S.<sup>191</sup> Two of the Agrifood 100, Starbucks and McDonald's, are fast-food giants. Six companies are food distributors. One company — Deere & Co. — produces agricultural machinery and is increasingly an agricultural data giant.</p>
+    
+    <p>Five Agrifood 100 firms are seed and agrochemical procedures; two of these companies, Bayer and Syngenta/ChemChina, primarily sell pesticides and seeds (which are often genetically engineered and coated with pesticides), and three, Nutrien, Yara, and ACFSMC, primarily manufacture fertilizers. Some of these companies are also reinventing themselves as agricultural data brokers organized around digital farming platforms.<sup>192</sup> Thirteen are wholesale traders of commodities like grains and oilseeds — the second-largest sector.</p>
+
+    <hr>
+
+    <h2>Meet the Agrifood 100</h2>
+    <p>To understand the workings of the industrial food system, it is necessary to analyze its core actors. Here we identify the 100 companies with the largest agrifood-related revenue in 2022 (the year we analyzed) drawn from across the entire food system. This first-of-its-kind list reveals many of the most powerful companies operating within, and benefiting from, the extractive food system that prioritizes corporate growth and financial returns, often at the expense of public health, social equity, and the long-term sustainability of the resources underpinning food production.</p>
+    
+    <p>While there are harms caused at every link in the industrial food system, it is the handful of conglomerates that produce, trade, and control the market for industrially-produced meat, dairy, commodity crops, seeds, and agrochemicals that do the most direct harm due to practices that are immensely extractive in both ecological and economic terms. At the same time, the Agrifood 100 list reveals that, by pure scale, food retailers are the dominant actors within the agrifood system — a situation that has been enabled by financialization.<sup>178</sup></p>
+    
+    <p>Together, the Agrifood 100 companies generated $4.5 trillion in agrifood-related sales in 2022 – more than half the estimated global market that year.<sup>180</sup> The list demonstrates the deeply concentrated economic power operating at all nodes of this system, across geographies and company types.</p>
+    
+    <p>These firms span the supply chain from production to processing to retail, and they include companies providing chemical and machinery inputs. We also included companies that produce and sell nonedible products grown on land, such as timber, textiles, tobacco, and biofuels — going beyond the FAO's 2020 definition of agrifood systems as encompassing the full "journey of food from farm to table."<sup>181</sup></p>
+    
+    <p>Our primary aim was to identify the largest companies generating agrifood-based revenue. Since many food-related companies, particularly in retail, sell products outside even our broad definition of "agrifood," we based our list on agrifood-related revenue data because analyzing revenue allowed for reliable product-specific analysis, including for companies with diverse business segments. While another reasonable metric would be profit — and pure profit margins...</p>
+
+</div>
+
+</body>
+</html>

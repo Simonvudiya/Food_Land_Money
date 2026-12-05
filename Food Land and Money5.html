@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Concentration in the Food System</title>
+    <style>
+        :root {
+            --primary-color: #1e4a34;
+            --secondary-color: #3b7055;
+            --text-color: #333333;
+            --bg-color: #f4f7f5;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            
+            /* Callout Colors */
+            --blue-bg: #e8f0fe;
+            --blue-border: #4285f4;
+            --blue-text: #174ea6;
+            
+            --green-bg: #e6f4ea;
+            --green-border: #34a853;
+            --green-text: #0d652d;
+            
+            --yellow-bg: #fef7e0;
+            --yellow-border: #fbbc04;
+            --yellow-text: #b06000;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: var(--card-bg);
+            padding: 50px 60px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border-radius: 8px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 2.4em;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 1.7em;
+            margin-top: 45px;
+            margin-bottom: 20px;
+            border-left: 6px solid var(--secondary-color);
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.3em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        sup {
+            font-size: 0.7em;
+            color: #777;
+            vertical-align: super;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--border-color);
+            margin: 40px 0;
+        }
+
+        /* Blockquote Styling */
+        blockquote {
+            background-color: #fafafa;
+            border-left: 5px solid #555;
+            margin: 30px 0;
+            padding: 20px 25px;
+            font-style: italic;
+            font-size: 1.1em;
+            color: #222;
+            border-radius: 0 4px 4px 0;
+        }
+
+        blockquote footer {
+            margin-top: 10px;
+            font-style: normal;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 0.9em;
+        }
+
+        /* Table Styling */
+        .table-container {
+            overflow-x: auto;
+            margin: 30px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95em;
+            background-color: #fff;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85em;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .total-row {
+            font-weight: bold;
+            background-color: #e6f4ea !important;
+            color: var(--primary-color);
+        }
+
+        .table-caption {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        /* Callout Boxes */
+        .callout-box {
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+            border-left: 6px solid;
+        }
+        
+        .callout-box.blue {
+            background-color: var(--blue-bg);
+            border-color: var(--blue-border);
+            color: var(--blue-text);
+        }
+        
+        .callout-box.green {
+            background-color: var(--green-bg);
+            border-color: var(--green-border);
+            color: var(--green-text);
+        }
+
+        .callout-box h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .callout-box p {
+            margin-bottom: 0;
+            color: #333; /* Ensure text inside remains readable */
+        }
+
+        /* Infographic Grid */
+        .infographic-container {
+            margin: 40px 0;
+        }
+        
+        .infographic-center {
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            display: inline-block;
+            width: auto;
+            left: 50%;
+            position: relative;
+            transform: translateX(-50%);
+        }
+
+        .infographic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            padding: 25px;
+            border-radius: 8px;
+            border-top: 8px solid;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            background-color: #fff;
+        }
+
+        .info-card.blue { border-color: var(--blue-border); }
+        .info-card.green { border-color: var(--green-border); }
+        .info-card.yellow { border-color: var(--yellow-border); }
+
+        .info-card h5 {
+            margin-top: 0;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        .info-card.blue h5 { color: var(--blue-text); }
+        .info-card.green h5 { color: var(--green-text); }
+        .info-card.yellow h5 { color: var(--yellow-text); }
+
+        .info-card ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-size: 0.95em;
+            color: #333;
+        }
+        
+        .info-card li {
+            margin-bottom: 8px;
+        }
+
+        .info-card p {
+            font-size: 0.9em;
+            color: #555;
+            margin-bottom: 0;
+            text-align: left;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container { padding: 30px 20px; margin: 20px 10px; }
+            h1 { font-size: 1.8em; }
+            h2 { font-size: 1.4em; }
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+    <script src="style.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Corporate Concentration in the Food System</h1>
+
+    <h2>Commercial Seeds and Pesticides</h2>
+    <p>The commercial seed sector refers to crop seeds (primarily proprietary field crop and vegetable seeds) sold via the commercial market and genetically modified crop traits. Farm-er-saved seed and seed supplied by governments and public institutions are not included.</p>
+    
+    <p>Without seeds, there is no food. Control over seeds is ultimately about control over the foundations of food production — and the autonomy of farmers who depend on them. A key aspect of the so-called Green Revolution that led the way to globalizing the industrial food system was the hybridization of seeds.<sup>226</sup> Through hybridization, seeds — a common good that had been openly shared since the beginnings of agriculture — become a viable source of capital accumulation because farmers need to re-purchase hybrid seeds each year rather than saving and replanting them. In this sense, the very basis of the industrial food system — the development of hybridized seeds — is a form of financialization. Large corporations including Monsanto (now Bayer), Syngenta (ChemChina), Dow-DuPont (now merged and restructured) dominate this space.</p>
+
+    <hr>
+
+    <h2>Big Meat and Big Dairy</h2>
+    <p>The global meat industry, responsible for the industrial production and slaughter of massive numbers of animals, is dominated by just 10 multinational companies headquartered in five countries: Brazil, the USA, China, Japan and the European Union. The largest of these companies, Brazil’s JBS, dwarfs all the others, with more than 400 branches in 15 countries. Every day, JBS slaughters up to 75,000 cattle, 115,000 pigs, 14 million poultry birds, and 16,000 lambs. The second biggest meat processor, the U.S. giant Tyson Foods, slaughters for less, but it’s still a staggering number of animals: 22,000 cattle, 400,000 pigs, and 7.8 million chickens a day.<sup>223</sup></p>
+
+    <p>During the COVID-19 pandemic, the four conglomerates that control U.S. beef, pork, and poultry markets — JBS Foods, Tyson Foods, Cargill, and Marfrig — saw their profits surge by more than 120%, with net income increasing nearly 500%, even as overall meat production declined.<sup>224</sup> Together, these Big Four companies paid out more than $4 billion in shareholder dividends in the first two years of the pandemic, while at least 59,000 meat workers got sick and hundreds died in reportedly unsafe conditions.<sup>225</sup></p>
+
+    <p>Beyond the concerning labor conditions and the unfathomable cruelty to animals are the climate impacts: The global livestock sector is estimated to be responsible for between 12% and 19% of total human-caused greenhouse gas (GHG) emissions, making it one of the world’s highest-emitting sectors.<sup>227</sup></p>
+
+    <h3>Table 3: Top 4 Companies in the Meat Sector</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ranking</th>
+                    <th>Company (Headquarters)</th>
+                    <th>Total Sales in 2023 (US $ Millions)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>JBS (Brazil)</td><td>73,000<sup>a</sup></td></tr>
+                <tr><td>2</td><td>Tyson Foods, Inc. (USA)</td><td>52,881<sup>a</sup></td></tr>
+                <tr><td>3</td><td>Cargill, Inc. (USA)</td><td>177,000<sup>b</sup> (total sales)</td></tr>
+                <tr><td>4</td><td>Marfrig (Brazil)</td><td>26,484<sup>a</sup></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="table-caption">Source: Annual reports</div>
+
+    <hr>
+
+    <h2>Pesticides and Synthetic Fertilizers</h2>
+    
+    <h3>Table 6: Top 4 Companies in the Pesticides Sector</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ranking</th>
+                    <th>Company (Headquarters)</th>
+                    <th>Total Sales in 2023 (US $ Millions)</th>
+                    <th>% Global Market Share</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Syngenta (China/Switzerland)</td><td>20,066</td><td>25%</td></tr>
+                <tr><td>2</td><td>Bayer (Germany)</td><td>11,860</td><td>15%</td></tr>
+                <tr><td>3</td><td>BASF (Germany)</td><td>8,793</td><td>11%</td></tr>
+                <tr><td>4</td><td>Corteva (USA)</td><td>7,754</td><td>10%</td></tr>
+                <tr class="total-row">
+                    <td colspan="2">Total Top 4</td>
+                    <td>48,472</td>
+                    <td>61%</td>
+                </tr>
+                <tr>
+                    <td colspan="2">Total world market</td>
+                    <td>79,000</td>
+                    <td>100%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="table-caption">Top 2 pesticide companies = 40% market share. Source: “Top 10 Agribusiness Giants: Corporate Concentration in Food & Farming 2025”, ETC Group/GRAIN.</div>
+
+    <h3>Synthetic Fertilizers</h3>
+    <p>Industrial agriculture is highly dependent on synthetic fertilizers. They are differentiated by the type of nutrient they contain: nitrogen in the form of urea, phosphorus (as phosphate), and potassium (as potash). These nutrients (and the fossil fuels used for nitrogen fertilizer production) are globally traded commodities, making the sector particularly vulnerable to price fluctuations and trade disruptions.<sup>228</sup></p>
+    
+    <p>The global fertilizer market is dominated by a small number of companies, and fertilizer production takes place in a small number of countries, with over 55% of global urea production occurring in four countries: China, India, Russia, and the U.S.<sup>229</sup></p>
+
+    <hr>
+
+    <h2>Agro-commodities and Transparency</h2>
+    <p>These colossal firms are among the most powerful and least transparent companies in the industrial food system.<sup>230</sup> The value of global agricultural commodity markets is difficult to estimate, because much of the information is proprietary (meaning that it is closed as being commercially confidential) and supply chains are opaque — especially since three of the world’s top-ranking agro-commodity traders are privately held and one is state-owned.</p>
+
+    <p>The size and nature of private food reserves tend to be proprietary secrets. Companies speculating in commodity markets have an interest in ensuring no one knows how big their stocks might be.<sup>221</sup> When private companies store grain, they do so to make a profit rather than to provide food to nourish human lives. Because they are motivated by profit, corporations have an interest in keeping food prices high. The big grain traders are able to influence food prices by limiting the amount of food they release onto the market. It is widely known that private stocks of grain lead to volatile food prices, while public control of grain markets can reduce such volatility.<sup>232</sup></p>
+
+    <p>The corporate giants that control agro-commodity markets are larger than most national economies. Thus, their scale and power prevent even governments from knowing how much food is controlled by the corporate agro-commodity giants. During times of crop failure and economic collapse, this is a recipe for famine.</p>
+
+    <p>But for the big agro-commodity traders, hard times offer a recipe for vastly increasing profits. The graph below shows the huge increase in profit margins raked in by the ABCD’s in the years of the COVID pandemic.</p>
+
+    <div class="callout-box blue">
+        <h4>Agro-commodities Overview</h4>
+        <p>Agro-commodity traders are complex global firms that produce, transport, finance, and trade grains, oilseeds and fats, meat, livestock, sugar, etc. They are involved in all phases: production and trade, from input provision to cultivation, storage, and processing, through marketing, financing and investment, and risk management. The scale of these companies and their infrastructure requirements virtually eliminate the possibility of new competitors entering the global market.<sup>236</sup> The few global grain traders that dominate the industrial food system manage the serious risks associated with climate- and geopolitical-related disruptions by diversifying routes and trading partners, as well as through commodity market speculation.</p>
+        <p><em>Note: A bar chart illustrating the increase of 2021 & 2022 net profits compared to average 2016-2020 net profits (showing windfall profits for ADM, Bunge, Cargill, COFCO, LDC) is present in the original report.</em></p>
+    </div>
+
+    <hr>
+
+    <h2>Sector Concentration and Economic Dominance</h2>
+    <p>The economic dominance of grocery retailers, such as Walmart, Costco, Ahold Delhaize, and Tesco, among others, is a relatively recent phenomenon, and civil society should newly reflect on how these supersized grocery cartels require different engagement strategies than in the past. The sheer scale of these companies, however, can prevent us from seeing other powerful actors. Smaller firms that dominate specific sectors do not appear on the Agrifood 100 list due to lower overall revenue, but they exercise crucial pinch-point power over the food system.</p>
+
+    <blockquote>
+        “IF LARGE-SCALE ACTORS DOMINATE AN ECONOMIC NETWORK BY SQUEEZING OUT THE NUMBER AND DIVERSITY OF SMALL AND MEDIUM PLAYERS, THE RESULT WILL BE A HIGHLY UNEQUAL AND BRITTLE ECONOMY.”
+        <footer>— Kate Raworth, <em>Doughnut Economics</em><sup>294</sup></footer>
+    </blockquote>
+
+    <p>When four firms have a concentration of over 40% in a given sector (what economists call a CR4 ratio) this level of concentration is widely recognized as an <strong>oligopoly</strong>, which has undeniably negative impacts on market competition and innovation. Comparing the Agrifood 100 list to 2022 agrifood sector concentration data finds that 5 of 6 seed/agrochemical firms, 9 of 13 commodity traders, 4 of 8 meat and dairy processors, and 9 of 17 food/beverage firms in the Agrifood 100 exceed widely accepted thresholds for market dominance.<sup>295</sup> Sector concentration data for grocery, tobacco, food service, paper, and distribution is not included in that data but is likely similarly high.</p>
+
+    <p>Drawing on two reports published in 2025 by GRAIN and ETC Group,<sup>296, 297</sup> here we add to the Agrifood 100 the largest companies across six sectors: agro-commodities, commercial seeds, pesticides, synthetic fertilizers, farm machinery, and animal pharma. All of these sectors are subject to the same horizontal shareholding described in the section below, though there is not space in this report to provide the relevant data.</p>
+
+    <div class="callout-box green">
+        <h4>A note on methodology</h4>
+        <p>While the Agrifood 100 data disaggregates agrifood sales from total sales and uses 2022 data, the sector lists that follow, compiled by GRAIN, ETC Group, and Friends of the Earth United States, use total sales, based on 2023 data. This explains any difference in figures between the two sets of data.</p>
+    </div>
+
+    <hr>
+
+    <h2>How Corporate Concentration Shapes Power in Food Systems</h2>
+    
+    <div class="infographic-container">
+        <div style="text-align: center;">
+            <div class="infographic-center">Corporate concentration & power in the food system</div>
+        </div>
+        
+        <div class="infographic-grid">
+            <!-- Material Conditions -->
+            <div class="info-card blue">
+                <h5>Power to Shape Material Conditions</h5>
+                <ul>
+                    <li>Shape working & production conditions</li>
+                    <li>Shape technology & innovation trajectories</li>
+                    <li>Shape product formulation & food environments</li>
+                </ul>
+                <p>Can constrain agency and choice for consumers, workers, and food producers by undermining decent work, reducing product choices and shaping food production and consumption environments.</p>
+            </div>
+
+            <!-- Markets -->
+            <div class="info-card green">
+                <h5>Power to Shape Markets</h5>
+                <ul>
+                    <li>Capacity to charge higher prices</li>
+                    <li>Capacity to lower worker wages & prices paid to suppliers</li>
+                    <li>Capacity to erect barriers to entry</li>
+                </ul>
+                <p>Can deepen inequalities that undermine freedom and agency to access food—especially for marginalized groups—by raising prices and reducing wages while constraining the freedom and agency of those seeking to establish new enterprises.</p>
+            </div>
+
+            <!-- Policy & Governance -->
+            <div class="info-card yellow">
+                <h5>Power to Shape Policy & Governance</h5>
+                <ul>
+                    <li>Indirect influence via discourse and scientific sponsorship</li>
+                    <li>Direct influence via lobbying</li>
+                </ul>
+                <p>Can constrain citizens' agency and voice in food systems policy and governance by undermining representation and democratic participation.</p>
+            </div>
+        </div>
+        <div class="table-caption" style="text-align: center; margin-top: 15px;">Source: Jennifer Clapp, Rachel Wiczen, Amon Laha, Costanza Conti, Line Gordon, Christina Hicks, Nitya Rao. Corporate concentration and power matter for agency in food systems. Food Policy, Volume 134, 2025.</div>
+    </div>
+
+    <hr>
+
+    <h2>Sector Concentration Matters</h2>
+    <p>Global companies have controlled power in the food system for centuries, starting with the British and Dutch East India companies in the 1600s. But in recent decades, the trend of corporate concentration has accelerated rapidly. Today, farmers and other smaller food system actors are increasingly hemmed in by the actions of dominant industrial superpowers like the Agrifood 100, limiting their choices of how to grow, process, and market their products and restricting their ability to pursue sustainable, just, or economically viable alternatives.</p>
+
+    <p>Company revenue offers a powerful lens for understanding corporate scale and power in the food system, but it doesn’t tell the whole story. The Agrifood 100 provides a bird’s eye view of corporate activity in sectors operating across the food system. But a deeper picture of power across the food system requires a look at the concentration of companies within the key sectors that put the “industrial” in industrial food system. Because there are companies that are incredibly harmful in terms of direct impacts to community and planetary health, but that happen to fall outside the 100 largest players in the industrial food system in terms of revenue, we have also provided additional data on concentration by sector.</p>
+
+    <div class="callout-box blue">
+        <h4>Agrifood 100+</h4>
+        <p>We complement the Agrifood 100 with additional analysis of sector-level concentration and influential companies whose power extends beyond their total revenue. Together, these perspectives provide a fuller picture of corporate influence: not only which companies are the largest, but which companies have concentrated power to shape the rules, technologies, and conditions of the global food system. Thus, we describe our overall list as the <strong>Agrifood 100+</strong> to encompass these additional powerful players.</p>
+        <p style="margin-top: 10px;">Eleven additional companies come into view with this analysis of concentration. In the pesticide/seed sector: Corteva Agriscience and BASF. In the fertilizer sector: The Mosaic Company and CF Industries Holdings, Inc. In the farm machinery sector: CNH Industrial, Kubota, and AGCO. Finally, in the animal pharma sector: Zoetis, Merck & Co., Boehringer Ingelheim, and Elanco.</p>
+    </div>
+
+</div>
+
+</body>
+</html>
